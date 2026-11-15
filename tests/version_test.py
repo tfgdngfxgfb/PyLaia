@@ -46,7 +46,7 @@ def test_only_python315_is_supported():
     "name,expected",
     [
         ("pillow", "13.0.0"),
-        ("filelock", "4.2.9"),
+        ("filelock", "4.2.10"),
         ("python-bidi", "0.6.12"),
         ("setuptools", "84.2.1"),
         ("jsonargparse", "4.53.0"),
@@ -79,7 +79,7 @@ def test_runtime_dependency_versions_are_pinned(name, expected):
         ("pip", "26.3"),
         ("markdown", "3.11.3"),
         ("certifi", "2026.10.23"),
-        ("xxhash", "4.0.2"),
+        ("xxhash", "4.1.0"),
         ("wcwidth", "0.9.4"),
     ],
 )

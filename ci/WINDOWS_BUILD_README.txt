@@ -1,5 +1,5 @@
-PyLaia 1.2.12+fork.20261107 — privat Windows-bygg
-Versjon 1.2.12+fork.20261107. Dette er ikke den offisielle PyLaia-utgaven.
+PyLaia 1.2.13+fork.20261115 — privat Windows-bygg
+Versjon 1.2.13+fork.20261115. Dette er ikke den offisielle PyLaia-utgaven.
 
 En målrettet Windows-retting rydder PyTorchs cuDNN-dropout-cache ved avslutning,
 før GPU-bibliotekene lukkes. Den unngår et gjenskapt avslutningskrasj.
@@ -11,13 +11,13 @@ Python 3.15 testes lokalt på CPU og GPU. GitHub CI tester på CPU.
 Innhold:
 - Opprinnelig pakkenavn pylaia, import laia og pylaia-htr-* kommandoer.
 - Versjonsnummeret skiller bygget fra offisiell PyLaia.
-- Pillow 13.0.0 med nye sikkerhetsrettinger, filelock 4.2.9 og NumPy 2.5.4.
+- Pillow 13.0.0 med nye sikkerhetsrettinger, filelock 4.2.10 og NumPy 2.5.4.
 - python-bidi 0.6.12, setuptools 84.2.1 og installasjonsverktøyet pip 26.3.
 - jsonargparse 4.53.0. Valgfri W&B-logging bruker 0.31.0+pylaia2.
-- Utviklingstester bruker pytest 9.2.0, Ruff 0.17.4 og tox 4.67.13.
+- Utviklingstester bruker pytest 9.2.0, Ruff 0.17.5 og tox 4.67.13.
 - Testverktøy: cachetools 8.0.0, distlib 0.4.4, platformdirs 4.14.5, pluggy 1.7.0,
   pyproject-api 1.12.5, python-discovery 1.9.5 og virtualenv 21.15.6.
-- Oppdatert testmiljø: Markdown 3.11.3, certifi 2026.10.23, xxhash 4.0.2 og wcwidth 0.9.4.
+- Oppdatert testmiljø: Markdown 3.11.3, certifi 2026.10.23, xxhash 4.1.0 og wcwidth 0.9.4.
 - Lokal SymPy 1.14.0+pylaia1 med mpmath 1.4.1 er inkludert.
 - Lokal W&B 0.31.0+pylaia2 med cwevals 0.0.1b3 er inkludert, men er valgfri.
 - Python 3.15 i et isolert miljø med CPU eller én NVIDIA-GPU.

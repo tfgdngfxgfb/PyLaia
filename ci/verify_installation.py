@@ -73,7 +73,7 @@ def main():
         assert torch.version.cuda == "13.2"
 
     for package, expected in {
-        "filelock": "4.2.9",
+        "filelock": "4.2.10",
         "python-bidi": "0.6.12",
         "setuptools": "84.2.1",
         "jsonargparse": "4.53.0",

@@ -1,11 +1,11 @@
-# PyLaia 1.2.12+fork.20261107
+# PyLaia 1.2.13+fork.20261115
 
 Handwritten text recognition with PyTorch. This repository is maintained independently;
 it is not attached to an upstream GitHub fork network. Original authorship and the MIT
 license are preserved.
 
 Package identity remains **`pylaia`**, with the original `import laia` and
-`pylaia-htr-*` commands. Only the version **`1.2.12+fork.20261107`** identifies this
+`pylaia-htr-*` commands. Only the version **`1.2.13+fork.20261115`** identifies this
 independent build; check it with `pylaia-htr-create-model --version`.
 
 ## Supported environment
@@ -13,7 +13,7 @@ independent build; check it with `pylaia-htr-create-model --version`.
 - Python **3.15.0**: single-device **CPU and NVIDIA GPU on Windows**, using the
   official PyTorch 2.15 bindings. The Windows installer defaults to 3.15/CUDA.
 - PyTorch **2.15.0**, TorchVision **0.29.2**, Lightning **2.6.6**.
-- NumPy **2.5.4**, Pillow **13.0.0**, filelock **4.2.9**, python-bidi **0.6.12**.
+- NumPy **2.5.4**, Pillow **13.0.0**, filelock **4.2.10**, python-bidi **0.6.12**.
 - CUDA **13.2**, with a compatible driver
   and cuDNN enabled. Free-threaded Python is not supported.
 
@@ -37,12 +37,12 @@ the versions matched to its stable release, rather than being independently swap
 
 Pillow 13.0.0 addresses newly published security advisories affecting 12.3.0 and
 officially supports Python 3.15. Only process trusted input files. The optional
-W&B extra is 0.31.0+pylaia2; development tools use Ruff 0.17.4 and tox 4.67.13.
+W&B extra is 0.31.0+pylaia2; development tools use Ruff 0.17.5 and tox 4.67.13.
 Setuptools/build metadata uses 84.2.1; the Windows installer uses pip 26.3.
 Configuration parsing uses jsonargparse 4.53.0; tests use pytest 9.2.0.
 The test extra pins cachetools 8.0.0, distlib 0.4.4, platformdirs 4.14.5,
 pluggy 1.7.0, pyproject-api 1.12.5, python-discovery 1.9.5 and virtualenv 21.15.6,
-plus Markdown 3.11.3, certifi 2026.10.23, xxhash 4.0.2 and wcwidth 0.9.4.
+plus Markdown 3.11.3, certifi 2026.10.23, xxhash 4.1.0 and wcwidth 0.9.4.
 The new cwevals release is still a beta. Neither its cloud endpoints nor arbitrary
 future mpmath/cwevals versions are covered by this fork's offline checks.
 

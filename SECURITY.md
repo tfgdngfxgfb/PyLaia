@@ -1,4 +1,4 @@
-# Security notes — PyLaia 1.2.12+fork.20261107
+# Security notes — PyLaia 1.2.13+fork.20261115
 
 Review dates: 2026-10-07, 2026-10-14, 2026-10-17, 2026-10-20 and 2026-10-28. Scope: this fork, dependency advisories, Windows packaging,
 native language-model builds, local model loading and private CI configuration.
@@ -38,6 +38,11 @@ This is a targeted engineering review, not a formal penetration test or guarante
   unchanged; the separate 3.15 Python-binding rebuild is described below.
 
 ## Checks
+
+### Dependency refresh (2026-11-15, 1.2.13)
+
+- Update filelock 4.2.10, xxhash 4.1.0, coverage 7.17.3, regex 2026.11.9,
+  Ruff 0.17.5 and markdown-it-py 4.3.0.
 
 ### Python 3.15 maintenance release (2026-11-07, 1.2.12)
 
