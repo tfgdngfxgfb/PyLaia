@@ -1,4 +1,4 @@
-# Security notes — PyLaia 1.2.13+fork.20261115
+# Security notes — PyLaia 1.2.14+fork.20261206
 
 Review dates: 2026-10-07, 2026-10-14, 2026-10-17, 2026-10-20 and 2026-10-28. Scope: this fork, dependency advisories, Windows packaging,
 native language-model builds, local model loading and private CI configuration.
@@ -38,6 +38,16 @@ This is a targeted engineering review, not a formal penetration test or guarante
   unchanged; the separate 3.15 Python-binding rebuild is described below.
 
 ## Checks
+
+### Python and dependency refresh (2026-12-06, 1.2.14)
+
+- Install the signature-verified official Python 3.15.2 runtime; refresh 38
+  dependencies using the exact constraints in `ci/dependency-constraints.txt`.
+- Replace local SymPy, W&B and PyYAML wheels with official SHA256-verified
+  upstream wheels. SymPy 1.15.0rc3 is an upstream release candidate, cwevals
+  0.0.1b3 remains a beta, and W&B 0.31.3/PyYAML 6.0.4 are stable releases.
+- Keep PyTorch 2.15.0/TorchVision 0.29.2 official CPU/CUDA wheels and the
+  Flashlight/KenLM Windows build recipes; no changes to cuDNN or dropout.
 
 ### Dependency refresh (2026-11-15, 1.2.13)
 

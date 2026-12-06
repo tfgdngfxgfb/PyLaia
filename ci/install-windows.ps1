@@ -48,7 +48,7 @@ if ($LASTEXITCODE -ne 0) { throw 'PyTorch installation failed.' }
 if ($LASTEXITCODE -ne 0) { throw 'TorchVision installation failed.' }
 Write-Host 'Installing local Flashlight/KenLM and PyLaia'
 $taskCompatibility = Join-Path $PSScriptRoot 'compatibility'
-$taskSympy = Join-Path $taskCompatibility 'sympy-1.14.0+pylaia1-py3-none-any.whl'
+$taskSympy = Join-Path $taskCompatibility 'sympy-1.15.0rc3-py3-none-any.whl'
 $taskMpmath = Join-Path $taskCompatibility 'mpmath-1.4.1-py3-none-any.whl'
 $taskWheelFolder = Join-Path $PSScriptRoot ('wheels\' + $taskTag)
 $taskKenlm = Join-Path $taskWheelFolder ('kenlm-0.3.0+pylaia1-' + $taskTag + '-' + $taskTag + '-win_amd64.whl')
@@ -56,10 +56,10 @@ $taskFlashlight = Join-Path $taskWheelFolder ('flashlight_text-0.0.7+pylaia1-' +
 $taskPylaia = Join-Path $PSScriptRoot ('wheels\' + $taskManifest.pylaia_wheel)
 $taskInstallTargets = @($taskSympy, $taskMpmath, $taskKenlm, $taskFlashlight, ($taskPylaia + '[language-model]'))
 if ($WithWandb) {
-    $taskInstallTargets += @((Join-Path $taskCompatibility 'wandb-0.31.0+pylaia2-py3-none-win_amd64.whl'), (Join-Path $taskCompatibility 'cwevals-0.0.1b3-py3-none-any.whl'))
+    $taskInstallTargets += @((Join-Path $taskCompatibility 'wandb-0.31.3-py3-none-win_amd64.whl'), (Join-Path $taskCompatibility 'cwevals-0.0.1b3-py3-none-any.whl'))
 }
 $taskBidi = Join-Path $taskWheelFolder 'python_bidi-0.6.12-cp315-cp315-win_amd64.whl'
-$taskYaml = Join-Path $taskWheelFolder 'pyyaml-6.0.3-cp315-cp315-win_amd64.whl'
+$taskYaml = Join-Path $taskWheelFolder 'pyyaml-6.0.4-cp315-cp315-win_amd64.whl'
 $taskInstallTargets += @($taskBidi, $taskYaml)
 $taskConstraints = Join-Path $PSScriptRoot 'dependency-constraints.txt'
 & $taskPython -m pip install --constraint $taskConstraints @taskInstallTargets

@@ -1,19 +1,19 @@
-# PyLaia 1.2.13+fork.20261115
+# PyLaia 1.2.14+fork.20261206
 
 Handwritten text recognition with PyTorch. This repository is maintained independently;
 it is not attached to an upstream GitHub fork network. Original authorship and the MIT
 license are preserved.
 
 Package identity remains **`pylaia`**, with the original `import laia` and
-`pylaia-htr-*` commands. Only the version **`1.2.13+fork.20261115`** identifies this
+`pylaia-htr-*` commands. Only the version **`1.2.14+fork.20261206`** identifies this
 independent build; check it with `pylaia-htr-create-model --version`.
 
 ## Supported environment
 
-- Python **3.15.0**: single-device **CPU and NVIDIA GPU on Windows**, using the
+- Python **3.15.2**: single-device **CPU and NVIDIA GPU on Windows**, using the
   official PyTorch 2.15 bindings. The Windows installer defaults to 3.15/CUDA.
 - PyTorch **2.15.0**, TorchVision **0.29.2**, Lightning **2.6.6**.
-- NumPy **2.5.4**, Pillow **13.0.0**, filelock **4.2.10**, python-bidi **0.6.12**.
+- NumPy **2.5.5**, Pillow **13.0.0**, filelock **4.3.3**, python-bidi **0.6.12**.
 - CUDA **13.2**, with a compatible driver
   and cuDNN enabled. Free-threaded Python is not supported.
 
@@ -28,21 +28,21 @@ not `torch.compile` or free-threaded Python. cuDNN and RNN
 dropout remain enabled and unchanged throughout execution.
 
 Python dependencies are pinned to the versions reviewed for this release.
-Local SymPy 1.14.0+pylaia1 supports mpmath 1.4.1; optional W&B 0.31.0+pylaia2
-supports cwevals 0.0.1b3. These exact compatibility pairs are built from verified
-upstream wheels, with original algorithms/native payloads preserved and dependency
-contracts covered by regressions. See [the local wheel recipe](ci/COMPATIBILITY.md).
+Official SymPy 1.15.0rc3 supports mpmath 1.4.1; optional official W&B 0.31.3
+supports cwevals 0.0.1b3. PyYAML 6.0.4 also has an official CPython 3.15 Windows wheel.
+The former locally rebuilt variants are no longer required. SymPy is an upstream
+release candidate, not a stable release. See [compatibility notes](ci/COMPATIBILITY.md).
 Torch's vendored native components remain at
 the versions matched to its stable release, rather than being independently swapped.
 
 Pillow 13.0.0 addresses newly published security advisories affecting 12.3.0 and
 officially supports Python 3.15. Only process trusted input files. The optional
-W&B extra is 0.31.0+pylaia2; development tools use Ruff 0.17.5 and tox 4.67.13.
+W&B extra is 0.31.3; development tools use Ruff 0.17.6 and tox 4.67.21.
 Setuptools/build metadata uses 84.2.1; the Windows installer uses pip 26.3.
 Configuration parsing uses jsonargparse 4.53.0; tests use pytest 9.2.0.
-The test extra pins cachetools 8.0.0, distlib 0.4.4, platformdirs 4.14.5,
-pluggy 1.7.0, pyproject-api 1.12.5, python-discovery 1.9.5 and virtualenv 21.15.6,
-plus Markdown 3.11.3, certifi 2026.10.23, xxhash 4.1.0 and wcwidth 0.9.4.
+The test extra pins cachetools 8.0.5, distlib 0.4.4, platformdirs 4.14.9,
+pluggy 1.7.0, pyproject-api 1.12.6, python-discovery 1.9.10 and virtualenv 21.16.0,
+plus Markdown 3.11.4, certifi 2026.11.20, xxhash 4.1.0 and wcwidth 0.9.6.
 The new cwevals release is still a beta. Neither its cloud endpoints nor arbitrary
 future mpmath/cwevals versions are covered by this fork's offline checks.
 
@@ -61,7 +61,6 @@ py -3.15 -m venv .venv315
 python -m pip install --upgrade pip
 # NVIDIA GPU:
 python -m pip install --no-deps torch==2.15.0 torchvision==0.29.2 --index-url https://download.pytorch.org/whl/cu132
-python ci/build_compatibility.py --install
 python -m pip install -c ci/dependency-constraints.txt -e '.[test,dev]'
 ```
 
@@ -162,8 +161,8 @@ KenLM HEAD. Patched versions are `flashlight-text==0.0.7+pylaia1` and
 `kenlm==0.3.0+pylaia1`. The Windows bundle includes those wheels, corresponding
 patched sources/licenses, isolated Python runtimes and an installer; other available
 dependencies download from official PyTorch/PyPI sources during installation.
-The bundle includes the official SHA256-verified python-bidi 0.6.12 wheel and
-a locally built PyYAML 6.0.3 wheel. The installer applies the version constraints
+The bundle includes official SHA256-verified python-bidi, PyYAML, SymPy, mpmath,
+W&B and cwevals wheels. The installer applies the version constraints
 in ci/dependency-constraints.txt.
 This bundle is not fully offline. Linux language-model source builds are not verified.
 

@@ -10,15 +10,16 @@ from mpmath import mp
 from packaging.requirements import Requirement
 
 
-def test_local_sympy_metadata_matches_numeric_backend():
-    assert sp.__version__ == version("sympy") == "1.14.0+pylaia1"
+def test_official_sympy_metadata_matches_numeric_backend():
+    assert sp.__version__ == version("sympy") == "1.15.0rc3"
     assert version("mpmath") == "1.4.1"
     requirement = next(
         Requirement(r)
         for r in distribution("sympy").requires
         if Requirement(r).name == "mpmath"
     )
-    assert str(requirement.specifier) == "==1.4.1"
+    assert requirement.specifier.contains(version("mpmath"))
+    assert str(requirement.specifier) == "<1.5,>=1.1.0"
 
 
 def test_sympy_high_precision_lambdify_and_numeric_integration():
@@ -39,7 +40,7 @@ def test_sympy_high_precision_lambdify_and_numeric_integration():
 
 
 @pytest.mark.parametrize("device", ["cpu", "cuda"])
-def test_torch_symbolic_shapes_with_local_sympy(device):
+def test_torch_symbolic_shapes_with_official_sympy(device):
     if device == "cuda" and not torch.cuda.is_available():
         pytest.skip("CUDA is unavailable on this runner")
 
@@ -63,9 +64,9 @@ def test_torch_symbolic_shapes_with_local_sympy(device):
     )
 
 
-def test_local_wandb_dependency_metadata():
+def test_official_wandb_dependency_metadata():
     pytest.importorskip("wandb")
-    assert version("wandb") == "0.31.0+pylaia2"
+    assert version("wandb") == "0.31.3"
     assert version("cwevals") == "0.0.1b3"
     requirement = next(
         Requirement(r)

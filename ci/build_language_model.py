@@ -7,7 +7,6 @@ temporary build environment is separate from the target PyLaia environment.
 import argparse
 import hashlib
 import os
-import shutil
 import subprocess
 import sys
 import tarfile
@@ -25,16 +24,12 @@ SOURCES = {
         "https://files.pythonhosted.org/packages/3a/b8/83f5a6a5aae7acc9289acd0c1e9ef954ccb881a912019f7bbb35f7d3a4cb/flashlight-text-0.0.7.tar.gz",
         "fb63779b4b642c0c59e66386f43db8357836ed1be82b49d30155f7c39136d836",
     ),
-    "pyyaml-6.0.3": (
-        "https://files.pythonhosted.org/packages/05/8e/961c0007c59b8dd7729d542c61a4d537767a59645b82a0b521206e1e25c2/pyyaml-6.0.3.tar.gz",
-        "d76623373421df22fb4cf8817020cbb7ef15c725b9d5e45f17e189bfc384190f",
-    ),
 }
 BUILD_TOOLS = [
     "pip==26.3",
     "setuptools==84.2.1",
     "wheel==0.48.0",
-    "packaging==26.3",
+    "packaging==26.4",
     "cmake==4.4.4",
     "ninja==1.13.2",
     "Cython==3.3.0",
@@ -200,7 +195,6 @@ def main():
         )
         source_output = output / "sources"
         source_output.mkdir(exist_ok=True)
-        shutil.copy2(directory / "pyyaml-6.0.3.tar.gz", source_output)
         for name, path in (
             ("kenlm-0.3.0+pylaia1", kenlm),
             ("flashlight-text-0.0.7+pylaia1", flashlight),
@@ -210,16 +204,6 @@ def main():
         if args.source_only:
             print(f"Patched source archives saved in {source_output}")
             return
-        run(
-            "-m",
-            "pip",
-            "wheel",
-            "--no-deps",
-            "--no-build-isolation",
-            directory / "pyyaml-6.0.3",
-            "-w",
-            output,
-        )
         run(
             "-m",
             "pip",
@@ -261,14 +245,12 @@ def main():
                 "--force-reinstall",
                 str(kenlm_wheel),
                 str(flashlight_wheel),
-                str(output / f"pyyaml-6.0.3-{tag}-{tag}-win_amd64.whl"),
             ],
             check=True,
         )
     built_wheels = [
         kenlm_wheel,
         flashlight_wheel,
-        output / f"pyyaml-6.0.3-{tag}-{tag}-win_amd64.whl",
     ]
     for wheel in built_wheels:
         with wheel.open("rb") as stream:

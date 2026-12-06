@@ -35,13 +35,8 @@ def main():
     wheel_name = f"pylaia-{version}-py3-none-any.whl"
     (destination / "wheels").mkdir()
     shutil.copy2(ROOT / "dist" / wheel_name, destination / "wheels" / wheel_name)
-    compatibility = ROOT / "dist/python-compatibility"
-    shutil.copytree(
-        compatibility,
-        destination / "compatibility",
-        ignore=shutil.ignore_patterns(
-            "wandb-0.31.0+pylaia1-*.whl", "cwevals-0.0.1b2-*.whl"
-        ),
+    official_wheels = json.loads(
+        (ROOT / "ci/official-wheels.json").read_text(encoding="utf-8")
     )
     for tag in ("cp315",):
         source = ROOT / "dist/language-model" / tag
@@ -53,25 +48,22 @@ def main():
         ):
             filename = f"{package}-{package_version}+pylaia1-{tag}-{tag}-win_amd64.whl"
             shutil.copy2(source / filename, wheels / filename)
-        bidi = (
-            ROOT / "dist/official-wheels/python_bidi-0.6.12-cp315-cp315-win_amd64.whl"
-        )
-        with bidi.open("rb") as stream:
-            if hashlib.file_digest(stream, "sha256").hexdigest() != (
-                "54d62dfa276d82b365d944aac18d7587136ebf6d3f59b56f8bb83165da980982"
-            ):
-                raise RuntimeError("Official python-bidi wheel checksum mismatch")
-        shutil.copy2(bidi, wheels / bidi.name)
-        yaml_wheel = source / "pyyaml-6.0.3-cp315-cp315-win_amd64.whl"
-        shutil.copy2(yaml_wheel, wheels / yaml_wheel.name)
         shutil.copytree(
             source / "sources",
             destination / "sources" / tag,
-            ignore=shutil.ignore_patterns("python_bidi-*.tar.gz"),
+            ignore=shutil.ignore_patterns("python_bidi-*.tar.gz", "pyyaml-*.tar.gz"),
         )
+    for package, artifact in official_wheels.items():
+        wheel = ROOT / "dist/official-wheels" / artifact["filename"]
+        with wheel.open("rb") as stream:
+            if hashlib.file_digest(stream, "sha256").hexdigest() != artifact["sha256"]:
+                raise RuntimeError(f"Official {package} wheel checksum mismatch")
+        target = destination / artifact["location"]
+        target.mkdir(parents=True, exist_ok=True)
+        shutil.copy2(wheel, target / wheel.name)
     python_versions = {}
     for version_tag in ("315",):
-        runtime = ROOT / ".runtime" / f"python{version_tag}"
+        runtime = ROOT / ".runtime/python3152"
         python_versions[f"3.{version_tag[1:]}"] = (
             subprocess.check_output(
                 [str(runtime / "python.exe"), "--version"], text=True
@@ -79,6 +71,8 @@ def main():
             .strip()
             .removeprefix("Python ")
         )
+        if python_versions[f"3.{version_tag[1:]}"] != "3.15.2":
+            raise RuntimeError("Expected the official Python 3.15.2 runtime")
         shutil.copytree(
             runtime,
             destination / "runtime" / f"python{version_tag}",
@@ -89,8 +83,8 @@ def main():
         ("ci/dependency-constraints.txt", "dependency-constraints.txt"),
         ("ci/verify_installation.py", "verify-installation.py"),
         ("ci/verify_torch_runtime.py", "verify_torch_runtime.py"),
-        ("ci/build_compatibility.py", "build-tools/build_compatibility.py"),
         ("ci/COMPATIBILITY.md", "build-tools/COMPATIBILITY.md"),
+        ("ci/official-wheels.json", "build-tools/official-wheels.json"),
         ("ci/torch215-wheels.json", "build-tools/torch215-wheels.json"),
         ("ci/build_language_model.py", "build-tools/build_language_model.py"),
         ("ci/build-language-model.ps1", "build-tools/build-language-model.ps1"),
@@ -120,6 +114,7 @@ def main():
             "3.15": ["CPU", "CUDA"],
         },
         "pytorch": official_torch,
+        "official_wheels": official_wheels,
         "windows315_distributed_supported": False,
         "requires_network_for_other_dependencies": True,
         "files": [],

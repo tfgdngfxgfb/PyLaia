@@ -46,12 +46,14 @@ def test_only_python315_is_supported():
     "name,expected",
     [
         ("pillow", "13.0.0"),
-        ("filelock", "4.2.10"),
+        ("filelock", "4.3.3"),
         ("python-bidi", "0.6.12"),
         ("setuptools", "84.2.1"),
         ("jsonargparse", "4.53.0"),
         ("mpmath", "1.4.1"),
-        ("sympy", "1.14.0+pylaia1"),
+        ("sympy", "1.15.0rc3"),
+        ("pyyaml", "6.0.4"),
+        ("numpy", "2.5.5"),
     ],
 )
 def test_runtime_dependency_versions_are_pinned(name, expected):
@@ -67,20 +69,20 @@ def test_runtime_dependency_versions_are_pinned(name, expected):
 @pytest.mark.parametrize(
     "name,expected",
     [
-        ("cachetools", "8.0.0"),
+        ("cachetools", "8.0.5"),
         ("distlib", "0.4.4"),
-        ("platformdirs", "4.14.5"),
+        ("platformdirs", "4.14.9"),
         ("pluggy", "1.7.0"),
-        ("pyproject-api", "1.12.5"),
-        ("python-discovery", "1.9.5"),
-        ("virtualenv", "21.15.6"),
-        ("tox", "4.67.13"),
+        ("pyproject-api", "1.12.6"),
+        ("python-discovery", "1.9.10"),
+        ("virtualenv", "21.16.0"),
+        ("tox", "4.67.21"),
         ("pytest", "9.2.0"),
         ("pip", "26.3"),
-        ("markdown", "3.11.3"),
-        ("certifi", "2026.10.23"),
+        ("markdown", "3.11.4"),
+        ("certifi", "2026.11.20"),
         ("xxhash", "4.1.0"),
-        ("wcwidth", "0.9.4"),
+        ("wcwidth", "0.9.6"),
     ],
 )
 def test_tool_dependency_versions_are_pinned(name, expected):
@@ -95,7 +97,7 @@ def test_tool_dependency_versions_are_pinned(name, expected):
     assert version(name) == expected
 
 
-def test_cwevals_version_matches_the_local_wandb_requirement():
+def test_cwevals_version_matches_the_official_wandb_requirement():
     requirement = next(
         Requirement(item)
         for item in distribution("pylaia").requires

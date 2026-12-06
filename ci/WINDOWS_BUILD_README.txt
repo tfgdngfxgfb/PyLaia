@@ -1,5 +1,5 @@
-PyLaia 1.2.13+fork.20261115 — privat Windows-bygg
-Versjon 1.2.13+fork.20261115. Dette er ikke den offisielle PyLaia-utgaven.
+PyLaia 1.2.14+fork.20261206 — privat Windows-bygg
+Versjon 1.2.14+fork.20261206. Dette er ikke den offisielle PyLaia-utgaven.
 
 En målrettet Windows-retting rydder PyTorchs cuDNN-dropout-cache ved avslutning,
 før GPU-bibliotekene lukkes. Den unngår et gjenskapt avslutningskrasj.
@@ -11,20 +11,20 @@ Python 3.15 testes lokalt på CPU og GPU. GitHub CI tester på CPU.
 Innhold:
 - Opprinnelig pakkenavn pylaia, import laia og pylaia-htr-* kommandoer.
 - Versjonsnummeret skiller bygget fra offisiell PyLaia.
-- Pillow 13.0.0 med nye sikkerhetsrettinger, filelock 4.2.10 og NumPy 2.5.4.
+- Pillow 13.0.0 med nye sikkerhetsrettinger, filelock 4.3.3 og NumPy 2.5.5.
 - python-bidi 0.6.12, setuptools 84.2.1 og installasjonsverktøyet pip 26.3.
-- jsonargparse 4.53.0. Valgfri W&B-logging bruker 0.31.0+pylaia2.
-- Utviklingstester bruker pytest 9.2.0, Ruff 0.17.5 og tox 4.67.13.
-- Testverktøy: cachetools 8.0.0, distlib 0.4.4, platformdirs 4.14.5, pluggy 1.7.0,
-  pyproject-api 1.12.5, python-discovery 1.9.5 og virtualenv 21.15.6.
-- Oppdatert testmiljø: Markdown 3.11.3, certifi 2026.10.23, xxhash 4.1.0 og wcwidth 0.9.4.
-- Lokal SymPy 1.14.0+pylaia1 med mpmath 1.4.1 er inkludert.
-- Lokal W&B 0.31.0+pylaia2 med cwevals 0.0.1b3 er inkludert, men er valgfri.
-- Python 3.15 i et isolert miljø med CPU eller én NVIDIA-GPU.
+- jsonargparse 4.53.0. Valgfri W&B-logging bruker 0.31.3.
+- Utviklingstester bruker pytest 9.2.0, Ruff 0.17.6 og tox 4.67.21.
+- Testverktøy: cachetools 8.0.5, distlib 0.4.4, platformdirs 4.14.9, pluggy 1.7.0,
+  pyproject-api 1.12.6, python-discovery 1.9.10 og virtualenv 21.15.6.
+- Oppdatert testmiljø: Markdown 3.11.4, certifi 2026.11.20, xxhash 4.1.0 og wcwidth 0.9.6.
+- Offisiell SymPy 1.15.0rc3 (release candidate) med mpmath 1.4.1 er inkludert.
+- Offisiell W&B 0.31.3 med cwevals 0.0.1b3 er inkludert, men er valgfri.
+- Python 3.15.2 i et isolert miljø med CPU eller én NVIDIA-GPU.
 - SHA256-pinnet installasjon av offisiell PyTorch 2.15.0 og TorchVision 0.29.2.
 - CPU og CUDA 13.2 på Python 3.15, uten egne Torch-bindinger.
 - Ferdigbygde Flashlight 0.0.7+pylaia1 og KenLM 0.3.0+pylaia1.
-- Offisielt python-bidi-hjul og ferdigbygget PyYAML for 3.15.
+- Offisielle hjul av python-bidi og PyYAML 6.0.4 for 3.15.
 - Endret kildekode og opprinnelige lisenser i sources/, samt byggeverktøy.
 - Kontrollsummer og byggeinformasjon i build-info.json.
 
@@ -36,7 +36,7 @@ Installasjon:
    Uten NVIDIA-grafikkort:
    .\Install-PyLaia.ps1 -TorchBuild CPU
 
-For valgfri W&B-logging, legg til -WithWandb. De lokale hjulene ligger i compatibility/.
+For valgfri W&B-logging, legg til -WithWandb. De offisielle hjulene ligger i compatibility/.
 For Python 3.15 med CPU:
    .\Install-PyLaia.ps1 -PythonVersion 3.15 -TorchBuild CPU
 Uten -TorchBuild velger installasjonsprogrammet CUDA.
@@ -84,6 +84,5 @@ ZIP-filen er ikke kode-signert. Sammenlign også den separate ZIP-kontrollsummen
 Offisielle Torch-/TorchVision-adresser og kontrollsummer følger i
 build-tools/torch215-wheels.json. Gamle bygg og deres bindingsoppskrifter er bevart
 separat, men brukes ikke av denne installasjonen.
-De lokale SymPy/W&B-variantene er versjonsmerket og har eksakte nye avhengighetskrav.
-Numerisk kode og W&Bs native backend er uendret; kildearkiver, lisenser og oppskrift
-følger med. cwevals er fortsatt beta. Sky-/kontoendepunkter er ikke testet live.
+SymPy, W&B og PyYAML er offisielle og uendrede utgaver. SymPy er en release candidate,
+og cwevals er fortsatt beta. Sky-/kontoendepunkter er ikke testet live.

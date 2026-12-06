@@ -1,0 +1,44 @@
+{
+  "sympy": {
+    "version": "1.15.0rc3",
+    "filename": "sympy-1.15.0rc3-py3-none-any.whl",
+    "url": "https://files.pythonhosted.org/packages/2d/b8/474fd4bbf5d329b0990946163577d67d05178bfed149a4375902ff20f893/sympy-1.15.0rc3-py3-none-any.whl",
+    "sha256": "1085d1c82ce35726aef3053b25c731d8e40d219f4d6670bc1243ee4964097567",
+    "location": "compatibility"
+  },
+  "mpmath": {
+    "version": "1.4.1",
+    "filename": "mpmath-1.4.1-py3-none-any.whl",
+    "url": "https://files.pythonhosted.org/packages/13/f2/abeec3db71d221ccd3cd89d206be1fabf5a3ee7178862f5fba23a59607e0/mpmath-1.4.1-py3-none-any.whl",
+    "sha256": "dc4f0ea2304480d4a9a48a94c1020571558ade522b44a6912efac63a586e140f",
+    "location": "compatibility"
+  },
+  "wandb": {
+    "version": "0.31.3",
+    "filename": "wandb-0.31.3-py3-none-win_amd64.whl",
+    "url": "https://files.pythonhosted.org/packages/6d/8d/747d56741a0add499033c9764990457131cbedcc91d7c72261b4188f0245/wandb-0.31.3-py3-none-win_amd64.whl",
+    "sha256": "e4508fc4a9a81029f85ac7b0dc8f0910085ad7dd2ee7141df6234179613c1efa",
+    "location": "compatibility"
+  },
+  "cwevals": {
+    "version": "0.0.1b3",
+    "filename": "cwevals-0.0.1b3-py3-none-any.whl",
+    "url": "https://files.pythonhosted.org/packages/0c/d0/89df787a28354209df959267b24a56cd6ade8709098e146f286f1ac320e6/cwevals-0.0.1b3-py3-none-any.whl",
+    "sha256": "3ff43ebab38a553877da8951305924a39a6f30809aae7f567de9ed1104d7ef15",
+    "location": "compatibility"
+  },
+  "pyyaml": {
+    "version": "6.0.4",
+    "filename": "pyyaml-6.0.4-cp315-cp315-win_amd64.whl",
+    "url": "https://files.pythonhosted.org/packages/a8/15/39efefc88dd6fbc3be23cef08a819f5e8bf9a6c0bcf003fc09d38dd0010e/pyyaml-6.0.4-cp315-cp315-win_amd64.whl",
+    "sha256": "67da066ca12eb60114ea87f2ecbcca622fff0c205c743cc900437127564fabf6",
+    "location": "wheels/cp315"
+  },
+  "python-bidi": {
+    "version": "0.6.12",
+    "filename": "python_bidi-0.6.12-cp315-cp315-win_amd64.whl",
+    "url": "https://files.pythonhosted.org/packages/71/5d/e01d6a74e7a88970c2c80d24288276aa898c293a3e9e539a8df6dedbbccc/python_bidi-0.6.12-cp315-cp315-win_amd64.whl",
+    "sha256": "54d62dfa276d82b365d944aac18d7587136ebf6d3f59b56f8bb83165da980982",
+    "location": "wheels/cp315"
+  }
+}

@@ -67,22 +67,24 @@ def main():
     import sympy as sp
     from bidi import get_display
 
+    assert sys.version_info[:3] == (3, 15, 2)
     verify_official_torch()
     assert version("torchvision").split("+")[0] == "0.29.2"
     if torch.version.cuda is not None:
         assert torch.version.cuda == "13.2"
 
     for package, expected in {
-        "filelock": "4.2.10",
+        "filelock": "4.3.3",
         "python-bidi": "0.6.12",
         "setuptools": "84.2.1",
         "jsonargparse": "4.53.0",
         "pip": "26.3",
+        "pyyaml": "6.0.4",
     }.items():
         assert version(package) == expected, (package, version(package), expected)
     assert get_display("abc שלום") == "abc םולש"
 
-    assert sp.__version__ == version("sympy") == "1.14.0+pylaia1"
+    assert sp.__version__ == version("sympy") == "1.15.0rc3"
     assert version("mpmath") == "1.4.1"
     assert str(sp.N(sp.pi, 50)).startswith("3.1415926535897932384626433832795")
     x = sp.Symbol("x")
@@ -90,7 +92,7 @@ def main():
     if args.check_wandb:
         import wandb
 
-        assert wandb.__version__ == version("wandb") == "0.31.0+pylaia2"
+        assert wandb.__version__ == version("wandb") == "0.31.3"
         assert version("cwevals") == "0.0.1b3"
         with tempfile.TemporaryDirectory(prefix="PyLaia-Wandb-æøå-") as directory:
             try:

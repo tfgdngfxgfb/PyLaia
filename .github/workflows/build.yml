@@ -20,8 +20,8 @@ jobs:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
       - uses: actions/setup-python@5fda3b95a4ea91299a34e894583c3862153e4b97 # v7.0.0
         with:
-          python-version: '3.15'
-      - run: python -m pip install pip==26.3 pre-commit==4.7.0 ruff==0.17.5
+          python-version: '3.15.2'
+      - run: python -m pip install pip==26.3 pre-commit==4.7.0 ruff==0.17.6
       - run: pre-commit run --all-files
   torch315-windows:
     name: Python 3.15 / windows-2022 (official bindings)
@@ -36,12 +36,11 @@ jobs:
       - uses: actions/setup-python@5fda3b95a4ea91299a34e894583c3862153e4b97 # v7.0.0
         id: python
         with:
-          python-version: '3.15'
+          python-version: '3.15.2'
       - name: Install official CPU PyTorch and TorchVision
         run: python -m pip install --no-deps torch==2.15.0 torchvision==0.29.2 --index-url https://download.pytorch.org/whl/cpu
       - name: Install PyLaia and CPU TorchVision
         run: |
-          python ci/build_compatibility.py --install
           python -m pip install '.[test,wandb]'
       - name: Verify plain Torch callbacks and process shutdown
         run: |
@@ -66,7 +65,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        python: ['3.15']
+        python: ['3.15.2']
         os: [ubuntu-latest]
     env:
       PYTHONUTF8: '1'
@@ -81,7 +80,6 @@ jobs:
         run: python -m pip install --no-deps torch==2.15.0 torchvision==0.29.2 --index-url https://download.pytorch.org/whl/cpu
       - name: Install PyLaia and test tools
         run: |
-          python ci/build_compatibility.py --install
           python -m pip install '.[test,wandb]'
       - name: Test
         run: python -m pytest --cov=laia --cov-report=term-missing tests
@@ -105,7 +103,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        python: ['3.15']
+        python: ['3.15.2']
     env:
       PYTHONUTF8: '1'
       OMP_NUM_THREADS: '1'
@@ -119,7 +117,6 @@ jobs:
         run: python -m pip install --no-deps torch==2.15.0 torchvision==0.29.2 --index-url https://download.pytorch.org/whl/cpu
       - name: Install PyLaia
         run: |
-          python ci/build_compatibility.py --install
           python -m pip install '.[test]'
       - name: Build and install patched Flashlight and KenLM
         shell: pwsh
